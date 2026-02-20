@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Interaction</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: sans-serif; }
+        #placeholder { width: 100vw; height: 100vh; }
+        /* 加载样式 */
+        #loading-bar {
+            position: absolute;
+            bottom: 30px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            transition: opacity 0.5s;
+        }
+        #loading-bar.loading-bar-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading-fill {
+            height: 100%;
+            width: 0%;
+            background: white;
+            border-radius: 2px;
+        }
+        /* 质量选择器样式 */
+        #quality-container {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            z-index: 10;
+            color: white;
+            font-size: 14px;
+            display: flex;
+            gap: 10px;
+        }
+        .quality {
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quality-selected {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+        .quality-unselected {
+            background: transparent;
+            color: white;
+        }
+        .quality-unselected:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        /* 无支持提示 */
+        #no-support {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 占位元素，会被替换 -->
+    <div id="placeholder"></div>
+
+    <!-- 加载模板（隐藏，会被插入到 placeholder 中） -->
+    <template id="loading-template">
+        <div style="width:100%; height:100%; background:#111; display:flex; align-items:center; justify-content:center;">
+            <div style="color:#fff; font-size:24px;">加载中...</div>
+            <div id="loading-bar">
+                <div id="loading-fill"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 无支持模板 -->
+    <template id="no-support-template">
+        <div id="no-support">
+            <h2>您的浏览器不支持 WebGL 或 Web Audio</h2>
+            <p>请尝试使用最新版 Chrome、Firefox 或 Edge。</p>
+        </div>
+    </template>
+
+    <!-- 主界面模板（包含画布容器和质量选择器） -->
+    <template id="main-template">
+        <div id="canvas-container" style="width:100%; height:100%;"></div>
+        <div id="quality-container">
+            <div id="quality-medium" class="quality quality-selected">中</div>
+            <div id="quality-high" class="quality quality-unselected">高</div>
+        </div>
+    </template>
+
+    <!-- 引入主脚本 -->
+    <script src="face.js"></script>
+</body>
+</html>
